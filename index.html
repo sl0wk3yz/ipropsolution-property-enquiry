@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iPropSolution Realtor – Property Enquiry</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Barlow+Condensed:wght@300;400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue:        #1a3a8f;
+    --dark-blue:   #0d2260;
+    --mid-blue:    #1e4aad;
+    --orange:      #c2612a;
+    --orange-warm: #d97a3e;
+    --orange-pale: #f0a96e;
+    --cream:       #faf5ef;
+    --white:       #ffffff;
+    --text-dark:   #0a1530;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #d8dde8;
+    font-family: 'Lato', sans-serif;
+    min-height: 100vh;
+    padding: 30px 16px 60px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    max-width: 700px;
+    margin: 0 auto;
+    background: var(--blue);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(10,21,48,0.45);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--dark-blue);
+    padding: 36px 40px 28px;
+    text-align: center;
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    display: block;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--orange), transparent);
+    margin-top: 24px;
+  }
+
+  .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    line-height: 1;
+  }
+  .brand span { color: var(--orange-warm); }
+
+  .tagline {
+    margin-top: 6px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--orange-pale);
+    letter-spacing: 0.06em;
+  }
+
+  .intro-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 22px;
+    text-align: left;
+  }
+  .house-icon {
+    flex-shrink: 0;
+    width: 52px; height: 52px;
+    border: 2px solid var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    border-radius: 2px;
+  }
+  .intro-box h2 {
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--white);
+    margin-bottom: 5px;
+  }
+  .intro-box p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.55;
+  }
+
+  /* ── FORM BODY ── */
+  .form-body { padding: 10px 0 0; }
+
+  /* ── QUESTION BLOCK ── */
+  .q-block {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    transition: background 0.2s;
+  }
+  .q-block:hover { background: rgba(255,255,255,0.03); }
+
+  .q-num {
+    min-width: 54px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 18px;
+    flex-shrink: 0;
+  }
+  .q-num span {
+    width: 32px; height: 32px;
+    background: var(--orange);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+
+  .q-content {
+    flex: 1;
+    padding: 18px 32px 18px 6px;
+  }
+
+  .q-label {
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .q-hint {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+
+  /* Text input */
+  .q-input {
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+    border: none;
+    border-bottom: 2px solid rgba(194,97,42,0.5);
+    color: var(--white);
+    font-size: 14px;
+    font-family: 'Lato', sans-serif;
+    padding: 8px 10px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    border-radius: 2px 2px 0 0;
+  }
+  .q-input::placeholder { color: rgba(255,255,255,0.3); }
+  .q-input:focus {
+    border-bottom-color: var(--orange-warm);
+    background: rgba(255,255,255,0.12);
+  }
+
+  /* Checkbox options */
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 6px;
+  }
+
+  .opt-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 6px 12px 6px 8px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 2px;
+    transition: all 0.18s;
+    user-select: none;
+  }
+  .opt-label:hover {
+    border-color: var(--orange);
+    background: rgba(194,97,42,0.1);
+  }
+  .opt-label input[type="checkbox"],
+  .opt-label input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 2px;
+    flex-shrink: 0;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .opt-label input[type="radio"] { border-radius: 50%; }
+  .opt-label input[type="checkbox"]:checked,
+  .opt-label input[type="radio"]:checked {
+    background: var(--orange);
+    border-color: var(--orange);
+  }
+  .opt-label input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: -2px; left: 1px;
+    font-size: 12px;
+    color: white;
+    font-weight: 700;
+  }
+  .opt-label input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 6px; height: 6px;
+    background: white;
+    border-radius: 50%;
+  }
+  .opt-label input:checked ~ .opt-text { color: var(--orange-pale); font-weight: 700; }
+
+  .opt-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    transition: color 0.15s;
+  }
+
+  /* Textarea */
+  .q-textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+    border: none;
+    border-bottom: 2px solid rgba(194,97,42,0.5);
+    border-radius: 2px 2px 0 0;
+    color: var(--white);
+    font-size: 13px;
+    font-family: 'Lato', sans-serif;
+    padding: 8px 10px;
+    outline: none;
+    resize: vertical;
+    min-height: 60px;
+    transition: border-color 0.2s;
+  }
+  .q-textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .q-textarea:focus { border-bottom-color: var(--orange-warm); background: rgba(255,255,255,0.12); }
+
+  /* ── SUBMIT SECTION ── */
+  .submit-section {
+    background: var(--dark-blue);
+    padding: 28px 40px 32px;
+    margin-top: 12px;
+  }
+
+  .submit-section p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--orange);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: none;
+    padding: 18px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    border-radius: 2px;
+  }
+  .submit-btn:hover { background: var(--orange-warm); }
+  .submit-btn:active { transform: scale(0.99); }
+
+  /* ── FOOTER STRIP ── */
+  .footer {
+    background: #08163a;
+    padding: 0;
+  }
+  .footer-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 28px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .footer-left p {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .footer-left span {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+  }
+  .footer-phone {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--orange);
+    letter-spacing: 0.05em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .footer-phone span { font-size: 18px; }
+
+  .badges {
+    display: flex;
+    background: var(--orange);
+  }
+  .badge {
+    flex: 1;
+    text-align: center;
+    padding: 10px 4px;
+    border-right: 1px solid rgba(255,255,255,0.2);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .badge:last-child { border-right: none; }
+  .badge-icon { font-size: 16px; display: block; margin-bottom: 3px; }
+
+  /* ── SUCCESS SCREEN ── */
+  .success-screen {
+    display: none;
+    padding: 60px 40px;
+    text-align: center;
+    background: var(--dark-blue);
+  }
+  .success-icon { font-size: 56px; margin-bottom: 20px; }
+  .success-screen h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .success-screen p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+  }
+  .success-screen .highlight {
+    color: var(--orange-pale);
+    font-weight: 700;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    background: rgba(255,255,255,0.1);
+    height: 3px;
+  }
+  .progress-bar {
+    height: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--orange-pale));
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  @media (max-width: 500px) {
+    .header { padding: 28px 20px 20px; }
+    .q-content { padding-right: 16px; }
+    .footer-main { flex-direction: column; align-items: flex-start; }
+    .brand { font-size: 26px; }
+    .submit-section { padding: 24px 20px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand">iProp<span>Solution</span> Realtor</div>
+    <div class="tagline">— Property Solutions. Done Right —</div>
+    <div class="intro-box">
+      <div class="house-icon">🏠</div>
+      <div>
+        <h2>Hi! Thank you for your property enquiry.</h2>
+        <p>To help me match you with the most suitable property options, kindly answer the following quick questions. Your responses go directly to our agent.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <!-- FORM -->
+  <form id="enquiryForm" class="form-body" novalidate>
+
+    <!-- Q1 -->
+    <div class="q-block">
+      <div class="q-num"><span>1</span></div>
+      <div class="q-content">
+        <div class="q-label">Full Name <span style="color:var(--orange)">*</span></div>
+        <input class="q-input" type="text" name="fullName" placeholder="Enter your full name" required>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-block">
+      <div class="q-num"><span>2</span></div>
+      <div class="q-content">
+        <div class="q-label">Preferred Area(s) <span style="color:var(--orange)">*</span></div>
+        <div class="q-hint">e.g. Pretoria North, Akasia, Theresapark, Montana</div>
+        <input class="q-input" type="text" name="preferredArea" placeholder="Type preferred areas here" required>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-block">
+      <div class="q-num"><span>3</span></div>
+      <div class="q-content">
+        <div class="q-label">Property Type</div>
+        <div class="options">
+          <label class="opt-label"><input type="checkbox" name="propType" value="House"><span class="opt-text">House</span></label>
+          <label class="opt-label"><input type="checkbox" name="propType" value="Apartment"><span class="opt-text">Apartment</span></label>
+          <label class="opt-label"><input type="checkbox" name="propType" value="Townhouse"><span class="opt-text">Townhouse</span></label>
+          <label class="opt-label"><input type="checkbox" name="propType" value="Security Estate"><span class="opt-text">Security Estate</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-block">
+      <div class="q-num"><span>4</span></div>
+      <div class="q-content">
+        <div class="q-label">Number of Bedrooms Required</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="bedrooms" value="1"><span class="opt-text">1</span></label>
+          <label class="opt-label"><input type="radio" name="bedrooms" value="2"><span class="opt-text">2</span></label>
+          <label class="opt-label"><input type="radio" name="bedrooms" value="3"><span class="opt-text">3</span></label>
+          <label class="opt-label"><input type="radio" name="bedrooms" value="4+"><span class="opt-text">4+</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-block">
+      <div class="q-num"><span>5</span></div>
+      <div class="q-content">
+        <div class="q-label">What is your budget range? <span style="color:var(--orange)">*</span></div>
+        <input class="q-input" type="text" name="budget" placeholder="e.g. R800 000 – R1 200 000" required>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-block">
+      <div class="q-num"><span>6</span></div>
+      <div class="q-content">
+        <div class="q-label">Have you been pre-approved for financing?</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="preApproved" value="Yes"><span class="opt-text">Yes</span></label>
+          <label class="opt-label"><input type="radio" name="preApproved" value="In Progress"><span class="opt-text">In Progress</span></label>
+          <label class="opt-label"><input type="radio" name="preApproved" value="No"><span class="opt-text">No</span></label>
+          <label class="opt-label"><input type="radio" name="preApproved" value="Cash Buyer"><span class="opt-text">Cash Buyer</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-block">
+      <div class="q-num"><span>7</span></div>
+      <div class="q-content">
+        <div class="q-label">What best describes your financing position?</div>
+        <div class="options">
+          <label class="opt-label"><input type="checkbox" name="financing" value="Bond Approved"><span class="opt-text">Bond Approved</span></label>
+          <label class="opt-label"><input type="checkbox" name="financing" value="Deposit Available"><span class="opt-text">Deposit Available</span></label>
+          <label class="opt-label"><input type="checkbox" name="financing" value="Need Financing Assistance"><span class="opt-text">Need Financing Assistance</span></label>
+          <label class="opt-label"><input type="checkbox" name="financing" value="Cash Available"><span class="opt-text">Cash Available</span></label>
+          <label class="opt-label"><input type="checkbox" name="financing" value="Still Preparing Financially"><span class="opt-text">Still Preparing Financially</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-block">
+      <div class="q-num"><span>8</span></div>
+      <div class="q-content">
+        <div class="q-label">When are you planning to buy or move?</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="timeline" value="Immediately"><span class="opt-text">Immediately</span></label>
+          <label class="opt-label"><input type="radio" name="timeline" value="Within 1 Month"><span class="opt-text">Within 1 Month</span></label>
+          <label class="opt-label"><input type="radio" name="timeline" value="1–3 Months"><span class="opt-text">1–3 Months</span></label>
+          <label class="opt-label"><input type="radio" name="timeline" value="3–6 Months"><span class="opt-text">3–6 Months</span></label>
+          <label class="opt-label"><input type="radio" name="timeline" value="Just Exploring Options"><span class="opt-text">Just Exploring Options</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="q-block">
+      <div class="q-num"><span>9</span></div>
+      <div class="q-content">
+        <div class="q-label">Which features are important to you?</div>
+        <div class="q-hint">e.g. garage, security estate, big yard, schools nearby, modern finishes</div>
+        <textarea class="q-textarea" name="features" placeholder="List the features that matter most to you..."></textarea>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="q-block">
+      <div class="q-num"><span>10</span></div>
+      <div class="q-content">
+        <div class="q-label">Which locations are important for your daily commute?</div>
+        <div class="q-hint">e.g. work, schools, highways, public transport</div>
+        <textarea class="q-textarea" name="commute" placeholder="Describe your commute priorities..."></textarea>
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="q-block">
+      <div class="q-num"><span>11</span></div>
+      <div class="q-content">
+        <div class="q-label">What is motivating your move?</div>
+        <div class="options">
+          <label class="opt-label"><input type="checkbox" name="motivation" value="First-time Buyer"><span class="opt-text">First-time Buyer</span></label>
+          <label class="opt-label"><input type="checkbox" name="motivation" value="Relocating"><span class="opt-text">Relocating</span></label>
+          <label class="opt-label"><input type="checkbox" name="motivation" value="Upsizing"><span class="opt-text">Upsizing</span></label>
+          <label class="opt-label"><input type="checkbox" name="motivation" value="Downsizing"><span class="opt-text">Downsizing</span></label>
+          <label class="opt-label"><input type="checkbox" name="motivation" value="Investment"><span class="opt-text">Investment</span></label>
+          <label class="opt-label"><input type="checkbox" name="motivation" value="Urgent Move"><span class="opt-text">Urgent Move</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="q-block">
+      <div class="q-num"><span>12</span></div>
+      <div class="q-content">
+        <div class="q-label">What would make this property search successful for you?</div>
+        <textarea class="q-textarea" name="successCriteria" placeholder="Describe your ideal outcome..."></textarea>
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="q-block" style="border-bottom:none;">
+      <div class="q-num"><span>13</span></div>
+      <div class="q-content">
+        <div class="q-label">Would you like assistance with?</div>
+        <div class="options">
+          <label class="opt-label"><input type="checkbox" name="assistance" value="Bond Pre-approval"><span class="opt-text">Bond Pre-approval</span></label>
+          <label class="opt-label"><input type="checkbox" name="assistance" value="Property Investment Opportunities"><span class="opt-text">Property Investment Opportunities</span></label>
+          <label class="opt-label"><input type="checkbox" name="assistance" value="Property Valuation"><span class="opt-text">Property Valuation</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-section">
+      <p>Your answers will be sent directly to your NAREX agent via WhatsApp or email.</p>
+      <button type="submit" class="submit-btn">📩 Submit My Enquiry →</button>
+    </div>
+
+  </form>
+
+  <!-- SUCCESS SCREEN (hidden initially) -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">✅</div>
+    <h2>Enquiry Received!</h2>
+    <p>Thank you for completing your property enquiry.<br>
+    Your NAREX agent will be in touch shortly.<br><br>
+    <span class="highlight">📞 0736011645</span><br>
+    <span style="font-size:12px;color:rgba(255,255,255,0.4)">WhatsApp or Call</span></p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-main">
+      <div class="footer-left">
+        <p>Property Solutions. Done Right.</p>
+        <span>Let's find the perfect place for you.</span>
+      </div>
+      <div class="footer-phone">
+        <span>📞</span> NAREX &nbsp;0736011645
+      </div>
+    </div>
+    <div class="badges">
+      <div class="badge"><span class="badge-icon">✔</span>Trusted Advice</div>
+      <div class="badge"><span class="badge-icon">🏠</span>Wide Property Access</div>
+      <div class="badge"><span class="badge-icon">🤝</span>Dedicated Service</div>
+      <div class="badge"><span class="badge-icon">🔑</span>Results That Move You</div>
+    </div>
+  </div>
+
+</div><!-- /card -->
+
+<script>
+  // Progress bar
+  const form = document.getElementById('enquiryForm');
+  const bar  = document.getElementById('progressBar');
+
+  function updateProgress() {
+    const inputs = form.querySelectorAll('input[required], textarea[required]');
+    const filled = [...inputs].filter(i => i.value.trim()).length;
+    const pct = Math.round((filled / inputs.length) * 100);
+    bar.style.width = pct + '%';
+  }
+  form.addEventListener('input', updateProgress);
+  form.addEventListener('change', updateProgress);
+
+  // Submit
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    // Validate required fields
+    const required = form.querySelectorAll('[required]');
+    let valid = true;
+    required.forEach(el => {
+      el.style.borderBottomColor = '';
+      if (!el.value.trim()) {
+        el.style.borderBottomColor = '#e05252';
+        valid = false;
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+    if (!valid) return;
+
+    // Gather all answers
+    const data = new FormData(form);
+    const answers = {};
+    for (let [k, v] of data.entries()) {
+      if (answers[k]) {
+        answers[k] = Array.isArray(answers[k]) ? [...answers[k], v] : [answers[k], v];
+      } else {
+        answers[k] = v;
+      }
+    }
+
+    // Build WhatsApp message
+    const labels = {
+      fullName:        '1. Full Name',
+      preferredArea:   '2. Preferred Area(s)',
+      propType:        '3. Property Type',
+      bedrooms:        '4. Bedrooms',
+      budget:          '5. Budget Range',
+      preApproved:     '6. Pre-Approved',
+      financing:       '7. Financing Position',
+      timeline:        '8. Timeline',
+      features:        '9. Important Features',
+      commute:         '10. Commute Locations',
+      motivation:      '11. Motivation',
+      successCriteria: '12. Success Criteria',
+      assistance:      '13. Assistance Needed'
+    };
+
+    let msg = '*iPropSolution Realtor – Property Enquiry*\n\n';
+    for (const [key, label] of Object.entries(labels)) {
+      const val = answers[key];
+      if (val) {
+        const display = Array.isArray(val) ? val.join(', ') : val;
+        msg += `*${label}:* ${display}\n`;
+      }
+    }
+    msg += '\n_Sent via iPropSolution Enquiry Form_';
+
+    const encoded = encodeURIComponent(msg);
+    const waUrl = `https://wa.me/270736011645?text=${encoded}`;
+
+    // Show success & open WhatsApp
+    bar.style.width = '100%';
+    form.style.display = 'none';
+    document.getElementById('successScreen').style.display = 'block';
+    setTimeout(() => { window.open(waUrl, '_blank'); }, 600);
+  });
+</script>
+</body>
+</html>
